@@ -1,0 +1,5 @@
+outcome,orders,reviewed,bad_reviews,avg_stars,bad_review_rate,share_of_all_bad_reviews,excess_bad_reviews
+Delivered on time or early,89945,89452,8290.0,4.2904,0.0927,0.572,0.0
+Late 1-7 days,3672,3600,1778.0,2.7142,0.4939,0.1227,1444.3752
+Late > 7 days,2862,2781,2205.0,1.6962,0.7929,0.1521,1947.2749
+Failed / never completed,2962,2840,2221.0,1.7401,0.782,0.1532,1957.8071

@@ -1,0 +1,110 @@
+{
+  "orders": 99441,
+  "customers": 96096,
+  "sellers": 3095,
+  "products": 32951,
+  "reviews": 98673,
+  "bad_review_rate": 0.1468892199487195,
+  "seller_tiers": {
+    "Unrated": 1848,
+    "Trusted": 474,
+    "Watch": 466,
+    "High Risk": 177,
+    "Platinum": 130
+  },
+  "product_tiers": {
+    "Unrated": 31405,
+    "Watch": 664,
+    "Trusted": 544,
+    "High Risk": 273,
+    "Platinum": 65
+  },
+  "customer_tiers": {
+    "Normal": 69524,
+    "Elevated": 11343,
+    "High Risk": 8571,
+    "Low Risk": 6658
+  },
+  "high_risk_confirmed_sellers": 47,
+  "shrinkage_k_sellers": {
+    "late": 54.2,
+    "severe_late": 75.5,
+    "ship_miss": 7.2,
+    "fail": 34.5,
+    "bad_review": 33.7,
+    "severe_complaint": 41.2,
+    "service_failure": 109.3,
+    "complaint_any": 34.4,
+    "praise": 45.9,
+    "handling_days": 1.8,
+    "freight_ratio": 1.1,
+    "avg_score": 17.2,
+    "text_sentiment": 16.1
+  },
+  "platform_rates_sellers": {
+    "late": 0.0685,
+    "severe_late": 0.0301,
+    "ship_miss": 0.0913,
+    "fail": 0.0224,
+    "bad_review": 0.1376,
+    "severe_complaint": 0.1651,
+    "service_failure": 0.048,
+    "complaint_any": 0.2231,
+    "praise": 0.3822,
+    "handling_days": 2.831,
+    "freight_ratio": 0.2087,
+    "avg_score": 4.121,
+    "text_sentiment": 0.4339
+  },
+  "sentiment_model": {
+    "auc_oof": 0.9781612892487237,
+    "n_train": 38855,
+    "n_comments": 42479
+  },
+  "backtest_sellers": {
+    "train_orders": 52111,
+    "train_sellers_rated": 751,
+    "test_orders": 29607,
+    "test_sellers": 1080,
+    "auc_bad_review": {
+      "trust_score": 0.5623142663185723,
+      "risk_score": 0.5600580058745088,
+      "baseline_raw_avg_stars": 0.5619310059216256,
+      "baseline_raw_bad_rate": 0.5607214404773045
+    },
+    "auc_late": {
+      "trust_score": 0.5159155874499557,
+      "risk_score": 0.5283219861436832,
+      "baseline_raw_avg_stars": 0.5160766223163373
+    },
+    "auc_fulfilment_fail": {
+      "trust_score": 0.5524877202236769,
+      "risk_score": 0.5478859843701589
+    },
+    "auc_ship_miss": {
+      "trust_score": 0.5984731720445575,
+      "risk_score": 0.627239085003276,
+      "baseline_raw_avg_stars": 0.5668083378977398
+    },
+    "eval_sellers": 335,
+    "spearman_trust_vs_future_bad_rate": -0.40782637458779913,
+    "spearman_rawstars_vs_future_bad_rate": -0.40243331319924186,
+    "persistence": {
+      "late": 0.2423686303398634,
+      "fail": 0.10758501498823876,
+      "ship_miss": 0.497608568138086,
+      "handling_days": 0.6757880826832476,
+      "bad_review": 0.41474811168079584,
+      "severe_complaint": 0.24996842521587262,
+      "avg_stars": 0.43591790605632913,
+      "text_sentiment": 0.33442954176933987
+    }
+  },
+  "backtest_products": {
+    "eval_products": 461,
+    "spearman_trust_vs_future_bad_rate": -0.1786290817541978,
+    "auc_bad_review_trust": 0.5446206617539424,
+    "auc_bad_review_raw_rate": 0.5320823882501926,
+    "test_orders": 17697
+  }
+}

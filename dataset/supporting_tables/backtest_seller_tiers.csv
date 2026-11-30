@@ -1,0 +1,6 @@
+tier,sellers,test_orders,future_bad_review_rate,future_late_rate,future_fail_rate
+Platinum,61,2838,0.0997,0.0638,0.012
+Trusted,250,10081,0.1145,0.073,0.0156
+Watch,219,8769,0.1411,0.0774,0.0171
+High Risk,73,3142,0.1974,0.0816,0.0213
+Unrated,477,4777,0.1298,0.0844,0.0195

@@ -1,0 +1,6 @@
+quintile,sellers,test_orders,future_bad_review_rate,future_late_rate,future_fail_rate,future_avg_stars,train_trust_mean
+Q1 (lowest trust),67,4588,0.1802,0.0802,0.0183,3.9418,31.3843
+Q2,67,4657,0.1435,0.073,0.0152,4.0789,54.7279
+Q3,67,4643,0.1205,0.075,0.0151,4.186,66.333
+Q4,67,5156,0.1154,0.0689,0.0171,4.2102,76.3699
+Q5 (highest trust),67,4029,0.0972,0.0691,0.0117,4.3163,87.3304
