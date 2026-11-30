@@ -29,6 +29,7 @@ Platform Scope (Sep 2016 – Oct 2018):
 └── 98,673 Reviews (42,479 containing freeform text)
 Platform Baseline Bad-Review Rate: 14.7%
 ```
+<img width="1824" height="3522" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/f74f9bc4-2e59-4c3d-9488-74f75b43570f" />
 
 ---
 
@@ -54,37 +55,61 @@ The data architecture harmonizes 9 relational entities across transactions, logi
 
 ---
 
-## 🏗️ Analytics & Data Intelligence Pipeline
-
-The data intelligence engine processes raw transactional telemetry through feature engineering, Bayesian shrinkage, NLP sentiment classification, and out-of-time backtesting:
-
-```mermaid
 flowchart TD
-    A[Raw Olist Data\nOrders, Items, Customers, Sellers, Payments, Delivery, Reviews] --> B[Data Cleaning & Deduplication\nload.py & 01_olist_data_audit.ipynb]
-    B --> C[Feature Engineering\nfeatures.py & 02_delivery_risk_modeling.ipynb]
-    
-    C --> D1[Logistics & Fulfillment Engine\nLateness, Shipping Limits, Stuck Orders, Freight Distance]
-    C --> D2[NLP Review Intelligence\nreviews.py & 04_fake_review_detection.ipynb]
-    
-    D2 --> E1[TF-IDF + Logistic Regression Sentiment Model\nOut-of-fold AUC: 0.978]
-    D2 --> E2[Integrity Flags & Topic Lexicon\n16 Distinct Themes: 12 Complaint, 4 Praise]
-    
-    D1 & E1 & E2 --> F[Empirical-Bayes Shrinkage Engine\nscoring.py - Addressing Sparse Data via Prior Strength k]
-    
-    F --> G1[Seller Risk Scorecard\n0-100 Risk Score]
-    F --> G2[Product Risk Scorecard\n0-100 Risk Score]
-    F --> G3[Customer Experience Scorecard\n0-100 Risk Score]
-    
-    G1 & G2 & G3 --> H[Unified Trust Score\n55% Inverted Risk + 45% Review Intelligence]
-    
-    H --> I[Tier Classification\nPlatinum | Trusted | Watch | High Risk | Unrated]
-    I --> J[Out-of-Time Backtest Validation\nbacktest.py - Train: <Feb 2018 | Test: >=Mar 2018]
-    J --> K[Strategic Action Engine\n11 Prioritized P1/P2/P3 Interventions]
-```
+    A["RAW OLIST DATA<br/>9 Relational CSV Tables<br/>Orders • Items • Customers • Sellers<br/>Payments • Shipping • Reviews"]
+
+    B["DATA QUALITY & AUDIT<br/>load.py<br/>Deduplication • Missing Values<br/>Schema Validation • Referential Integrity"]
+
+    C["FEATURE ENGINEERING<br/>features.py<br/>Order-Level • Seller-Level<br/>Product-Level • Customer-Level Features"]
+
+    A --> B --> C
+
+    C --> D1["LOGISTICS & FULFILLMENT INTELLIGENCE<br/>Delivery Delays • Shipping Limits<br/>Stuck Orders • Freight Distance"]
+
+    C --> D2["REVIEW NLP INTELLIGENCE<br/>reviews.py<br/>Text Cleaning • Sentiment Analysis<br/>Review Integrity Signals"]
+
+    D2 --> E1["SENTIMENT CLASSIFICATION<br/>TF-IDF + Logistic Regression<br/>Out-of-Fold AUC: 0.978"]
+
+    D2 --> E2["REVIEW INTEGRITY & TOPIC ANALYSIS<br/>Suspicious Review Flags<br/>16 Themes: 12 Complaints + 4 Praise"]
+
+    D1 --> F["EMPIRICAL BAYES SCORING ENGINE"]
+    E1 --> F
+    E2 --> F
+
+    F --> G1["SELLER RISK SCORE<br/>0–100"]
+    F --> G2["PRODUCT RISK SCORE<br/>0–100"]
+    F --> G3["CUSTOMER EXPERIENCE SCORE<br/>0–100"]
+
+    G1 --> H["UNIFIED TRUST SCORE ENGINE"]
+    G2 --> H
+    G3 --> H
+
+    H --> I["TRUST SCORE<br/>55% Inverted Risk<br/>45% Review Intelligence"]
+
+    I --> J["TRUST TIER CLASSIFICATION<br/>Platinum • Trusted • Watch<br/>High Risk • Unrated"]
+
+    J --> K["OUT-OF-TIME BACKTESTING<br/>backtest.py<br/>Train: Before Feb 2018<br/>Test: March 2018 Onward"]
+
+    K --> L["STRATEGIC ACTION ENGINE<br/>11 Prioritized Interventions<br/>P1 • P2 • P3"]
+
+    L --> M["BUSINESS DECISION SUPPORT<br/>Seller Monitoring<br/>Product Investigation<br/>Customer Experience Improvement"]
+
+    classDef source fill:#243b53,color:#fff,stroke:#486581
+    classDef process fill:#e8f1fb,color:#172b4d,stroke:#4c78a8
+    classDef intelligence fill:#e5f5ed,color:#174c35,stroke:#299764
+    classDef scoring fill:#fff1d6,color:#674400,stroke:#d69e36
+    classDef output fill:#eee8ff,color:#38246b,stroke:#8064c2
+
+    class A source
+    class B,C process
+    class D1,D2,E1,E2 intelligence
+    class F,G1,G2,G3,H scoring
+    class I,J,K,L,M output
+
 
 ---
 
-## 🔬 Methodology: Empirical Bayes Shrinkage & Scoring Weights
+## 🔬 M Empirical Bayes Shrinkage & Scoring Weights
 
 ### 1. Empirical Bayes Shrinkage
 Because over 60% of sellers and 95% of products have low sample counts, observed empirical rates are shrunk toward a collective platform prior:
