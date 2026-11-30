@@ -55,59 +55,8 @@ The data architecture harmonizes 9 relational entities across transactions, logi
 
 ---
 
-flowchart TD
-    A["RAW OLIST DATA<br/>9 Relational CSV Tables<br/>Orders • Items • Customers • Sellers<br/>Payments • Shipping • Reviews"]
-
-    B["DATA QUALITY & AUDIT<br/>load.py<br/>Deduplication • Missing Values<br/>Schema Validation • Referential Integrity"]
-
-    C["FEATURE ENGINEERING<br/>features.py<br/>Order-Level • Seller-Level<br/>Product-Level • Customer-Level Features"]
-
-    A --> B --> C
-
-    C --> D1["LOGISTICS & FULFILLMENT INTELLIGENCE<br/>Delivery Delays • Shipping Limits<br/>Stuck Orders • Freight Distance"]
-
-    C --> D2["REVIEW NLP INTELLIGENCE<br/>reviews.py<br/>Text Cleaning • Sentiment Analysis<br/>Review Integrity Signals"]
-
-    D2 --> E1["SENTIMENT CLASSIFICATION<br/>TF-IDF + Logistic Regression<br/>Out-of-Fold AUC: 0.978"]
-
-    D2 --> E2["REVIEW INTEGRITY & TOPIC ANALYSIS<br/>Suspicious Review Flags<br/>16 Themes: 12 Complaints + 4 Praise"]
-
-    D1 --> F["EMPIRICAL BAYES SCORING ENGINE"]
-    E1 --> F
-    E2 --> F
-
-    F --> G1["SELLER RISK SCORE<br/>0–100"]
-    F --> G2["PRODUCT RISK SCORE<br/>0–100"]
-    F --> G3["CUSTOMER EXPERIENCE SCORE<br/>0–100"]
-
-    G1 --> H["UNIFIED TRUST SCORE ENGINE"]
-    G2 --> H
-    G3 --> H
-
-    H --> I["TRUST SCORE<br/>55% Inverted Risk<br/>45% Review Intelligence"]
-
-    I --> J["TRUST TIER CLASSIFICATION<br/>Platinum • Trusted • Watch<br/>High Risk • Unrated"]
-
-    J --> K["OUT-OF-TIME BACKTESTING<br/>backtest.py<br/>Train: Before Feb 2018<br/>Test: March 2018 Onward"]
-
-    K --> L["STRATEGIC ACTION ENGINE<br/>11 Prioritized Interventions<br/>P1 • P2 • P3"]
-
-    L --> M["BUSINESS DECISION SUPPORT<br/>Seller Monitoring<br/>Product Investigation<br/>Customer Experience Improvement"]
-
-    classDef source fill:#243b53,color:#fff,stroke:#486581
-    classDef process fill:#e8f1fb,color:#172b4d,stroke:#4c78a8
-    classDef intelligence fill:#e5f5ed,color:#174c35,stroke:#299764
-    classDef scoring fill:#fff1d6,color:#674400,stroke:#d69e36
-    classDef output fill:#eee8ff,color:#38246b,stroke:#8064c2
-
-    class A source
-    class B,C process
-    class D1,D2,E1,E2 intelligence
-    class F,G1,G2,G3,H scoring
-    class I,J,K,L,M output
 
 
----
 
 ## 🔬 M Empirical Bayes Shrinkage & Scoring Weights
 
