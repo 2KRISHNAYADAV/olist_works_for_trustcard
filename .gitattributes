@@ -1,0 +1,5 @@
+*.md text
+*.py text
+*.csv text
+*.json text
+*.ipynb text
